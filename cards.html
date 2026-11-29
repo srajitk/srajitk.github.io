@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Deck Menu — Srajit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Patrick+Hand&family=Short+Stack&display=swap" rel="stylesheet" />
+
+  <script src="./resources/theme.js"></script>
+</head>
+<body>
+
+  <!-- Sky Backdrop (Auto Day/Night) -->
+  <div class="sky-scene" aria-hidden="true">
+    <div class="celestial-body"></div>
+    <div class="sky-cloud cloud-1"></div>
+    <div class="sky-cloud cloud-2"></div>
+    <div class="sky-cloud cloud-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a href="index.html" class="site-brand">srajitk.github.io</a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="games.html" class="nav-link">Web Games</a>
+          <a href="cards.html" class="nav-link active">Card Deck</a>
+          <a href="rules.html" class="nav-link">Rules Only</a>
+          <a href="tools.html" class="nav-link">Tools</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-spiff" id="themeToggleBtn" onclick="toggleSpiffMode()">
+          🚀 Spaceman Spiff Mode
+        </button>
+        <button type="button" class="btn btn-icon" id="shareBtn" aria-label="Share this page">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <button type="button" class="btn btn-icon" id="qrBtn" aria-label="Show QR code">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          QR
+        </button>
+      </div>
+    </nav>
+
+    <!-- PAGE MASTHEAD -->
+    <header class="page-masthead">
+      <p class="section-eyebrow">♠ ♥ 02 · Standard Deck ♦ ♣</p>
+      <h1>House Card Game Menu</h1>
+      <p>
+        Freshly shuffled classics, trick-takers, and midnight chaos—grouped by player count and playable with a trusty deck of cards.
+      </p>
+    </header>
+
+    <!-- FILTER & PLAYER COUNT CONTROL DECK -->
+    <section class="control-deck" aria-label="Filter Card Games">
+      <div class="filter-inputs">
+        <div>
+          <label class="field-label" for="playerCountInput">👥 Players</label>
+          <input type="number" id="playerCountInput" min="1" max="20" placeholder="e.g. 5" oninput="applyFilters()" />
+        </div>
+        <div>
+          <label class="field-label" for="searchInput">🔍 Search name, vibe, or deck</label>
+          <input type="search" id="searchInput" placeholder="e.g. Bluffing, Trick-Taking, Rummy..." oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="deck-row">
+        <div class="deck-group" id="playerPills">
+          <button type="button" class="pill-btn active" onclick="setPlayerCount('')">Any</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(2)">2</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(3)">3</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(4)">4</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(5)">5</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(6)">6</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(8)">8+</button>
+        </div>
+
+        <div class="deck-group">
+          <button type="button" class="pill-btn" id="favToggleBtn" onclick="toggleFavoritesOnly()">❤️ Favorites</button>
+          <button type="button" class="btn btn-primary" onclick="pickDealersChoice()">🃏 Dealer's Choice</button>
+        </div>
+      </div>
+
+      <div class="readout-bar">
+        <span id="resultCountText">Showing all card games</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CARD GAME SECTIONS (Colors auto-cycle — just copy-paste any div!)
+         =================================================================== -->
+    <main id="menuContainer">
+
+	  <!-- GROUP 0: 2 TO 6 PLAYERS (SMALL & FLEXIBLE TABLES) -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">⚡ Srajit's Favorite Games</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="list-stack auto-palette">
+
+          <!-- COPY THIS BLOCK TO ADD A NEW CARD GAME -->
+          <div class="list-row card-item" data-min="2" data-max="2" data-fav="true">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">GOPS</h3>
+                <span class="fav-badge">★ House Fav</span>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Bid for the cards on the table, and play strategically to outbid them.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 5 m</span>
+              <span class="badge">✨ Strategy • Auction</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="2">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Speed</h3>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              A fast-paced, two-player real-time shedding card game where players race simultaneously to get rid of all their cards onto two center piles by matching consecutive ranks.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 3–5m</span>
+              <span class="badge">✨ Shedding • Action • Dexterity</span>
+            </div>
+          </div>
+		  
+		  <div class="list-row card-item" data-min="2" data-max="2">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">War</h3>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              A purely luck-based, two-player card game where players simultaneously flip the top card of their deck and the higher card wins both cards until one player collects the entire deck.
+			</p>
+            <div class="item-meta">
+              <span class="badge">👥 2 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 10-40m</span>
+              <span class="badge">✨ Luck • Chill</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="4" data-max="8">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Kemps</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+               Partners race simultaneously to collect four-of-a-kind and use a secret non-verbal signal to get their teammate to call "Kemps!" before opponents catch on.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 4–8 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 15–30m</span>
+              <span class="badge">✨ Partnership • Social Deduction</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="1" data-max="4">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Regicide</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+               Cooperative fantasy card game where player(s) battle and defeat 12 powerful corrupted royals
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 1-4 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 10–30m</span>
+              <span class="badge">✨ Cooperative • Strategy</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="3" data-max="3">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Doudizhu (Fight the Landlord)</h3>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Two peasant players team up to empty their hands before a single solo landlord player does.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–7 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 20-30m</span>
+              <span class="badge">✨ Gambling • Shedding</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- GROUP 1: 2 TO 6 PLAYERS (SMALL & FLEXIBLE TABLES) -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">⚡ 2–6 Players · Duels &amp; Small Tables</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="list-stack auto-palette">
+
+          <!-- COPY THIS BLOCK TO ADD A NEW CARD GAME -->
+          <div class="list-row card-item" data-min="2" data-max="5" data-fav="true">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Palace (Karma)</h3>
+                <span class="fav-badge">★ House Fav</span>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Build a secret 3-card fortress, burn the pile with 10s, and pray your blind face-down cards don't betray you at the finish line.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–5 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 15–20m</span>
+              <span class="badge">✨ Shedding • Survival</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="6">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Rummy (Classic / Gin)</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              Draw, discard, and build clean runs and sets while quietly tracking what your opponent is hoarding.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–6 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 20–30m</span>
+              <span class="badge">✨ Set Collection • Chill</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="6">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Golf (4-Card Memory)</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              Peek at two of your four face-down cards, swap out high numbers, and knock before anyone notices your zero-point grid.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–6 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 15–20m</span>
+              <span class="badge">✨ Memory • Low Score</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="6">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Egyptian Ratscrew (ERS)</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              High-speed War with face-card duels and frantic slaps on doubles and sandwiches. Watch your knuckles.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–6 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 10–15m</span>
+              <span class="badge">✨ Reflex • Slapping</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="7">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Crazy Eights</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              Match the suit or rank, drop an 8 to hijack the suit, and empty your hand first. The original grandfather of Uno.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–7 Players</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 15m</span>
+              <span class="badge">✨ Shedding • Classic</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GROUP 2: 3 TO 5 PLAYERS (TRICK-TAKING & 4-PLAYER CLASSICS) -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">👑 3–5 Players · Trick-Taking &amp; Partnerships</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="list-stack auto-palette">
+
+          <div class="list-row card-item" data-min="4" data-max="4" data-fav="true">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Spades</h3>
+                <span class="fav-badge">★ House Fav</span>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Bid your tricks, protect your partner's Nil bid, and hold back the Ace of Spades for maximum table drama.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 4 Players (2v2)</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 30–45m</span>
+              <span class="badge">✨ Trick-Taking • Partnerships</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="3" data-max="5">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Hearts</h3>
+              </div>
+              <span class="item-rating" title="4 out of 5">★★★★☆</span>
+            </div>
+            <p class="item-desc">
+              Dodge every Heart and the dreaded Queen of Spades—unless you're bold enough to Shoot the Moon and wreck everyone else.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 3–5 Players (Best at 4)</span>
+              <span class="badge">🃏 1 Standard Deck</span>
+              <span class="badge">⏱️ 25–35m</span>
+              <span class="badge">✨ Trick-Taking • Sabotage</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GROUP 3: BIG GROUPS & TABLE CHAOS (4–10+ PLAYERS) -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">🔥 Big Groups · Bluffing &amp; High Stakes</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="list-stack auto-palette">
+
+          <div class="list-row card-item" data-min="3" data-max="10" data-fav="true">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Bluff / Cheat (BS)</h3>
+                <span class="fav-badge">★ House Fav</span>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Play cards face down in order and lie through your teeth. Get caught and you swallow the whole pile.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 3–10 Players</span>
+              <span class="badge">🃏 1–2 Standard Decks</span>
+              <span class="badge">⏱️ 15–20m</span>
+              <span class="badge">✨ Bluffing • Loud Chaos</span>
+            </div>
+          </div>
+
+          <div class="list-row card-item" data-min="2" data-max="9" data-fav="true">
+            <div class="item-top">
+              <div class="item-title-wrap">
+                <h3 class="item-title">Texas Hold'em Poker</h3>
+                <span class="fav-badge">★ House Fav</span>
+              </div>
+              <span class="item-rating" title="5 out of 5">★★★★★</span>
+            </div>
+            <p class="item-desc">
+              Two hole cards, five community cards, and endless poker faces. Play the table, not just your hand.
+            </p>
+            <div class="item-meta">
+              <span class="badge">👥 2–9 Players</span>
+              <span class="badge">🃏 1 Deck + Chips</span>
+              <span class="badge">⏱️ 45m+</span>
+              <span class="badge">✨ Betting • Mind Games</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <h2>No card games match that table setup!</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 1rem;">
+          Try clearing the player count or search box—or invent a Calvinball card game on the spot.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset Filters</button>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>Keep a deck in your backpack</span>
+      <span>House favorites curated by hand</span>
+    </footer>
+
+  </div>
+
+  <!-- QR CODE MODAL (Auto-points to current page URL) -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="qrTitle" style="margin: 0;">Scan to Open</h3>
+        <button type="button" class="btn btn-icon" id="closeQrBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR code for this page" />
+      </div>
+      <p class="qr-url" id="qrUrlText"></p>
+      <button type="button" class="btn btn-primary" style="width: 100%;" id="copyFromQrBtn">Copy Link</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let favoritesOnly = false;
+    const allItems = Array.from(document.querySelectorAll(".card-item"));
+    const allSections = Array.from(document.querySelectorAll(".course-section"));
+
+    function applyFilters() {
+      const rawCount = document.getElementById("playerCountInput").value.trim();
+      const playerCount = rawCount ? parseInt(rawCount, 10) : null;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      syncQuickPills(rawCount);
+
+      let totalVisible = 0;
+
+      allItems.forEach(item => {
+        item.classList.remove("spotlight");
+        const min = parseInt(item.dataset.min, 10) || 1;
+        const max = parseInt(item.dataset.max, 10) || 99;
+        const isFav = item.dataset.fav === "true";
+
+        let match = true;
+        if (playerCount !== null) {
+          match = (playerCount >= min && playerCount <= max);
+        }
+        if (match && favoritesOnly && !isFav) {
+          match = false;
+        }
+        if (match && query && !item.textContent.toLowerCase().includes(query)) {
+          match = false;
+        }
+
+        item.classList.toggle("hidden", !match);
+        if (match) totalVisible++;
+      });
+
+      // Update section counts & hide empty sections automatically
+      allSections.forEach(sec => {
+        const visibleInSec = sec.querySelectorAll(".card-item:not(.hidden)").length;
+        sec.classList.toggle("hidden", visibleInSec === 0);
+        const badge = sec.querySelector(".section-count");
+        if (badge) badge.textContent = `${visibleInSec} ${visibleInSec === 1 ? "game" : "games"}`;
+      });
+
+      document.getElementById("emptyState").classList.toggle("hidden", totalVisible > 0);
+
+      const playerNote = playerCount ? ` for ${playerCount} players` : "";
+      const favNote = favoritesOnly ? " (favorites only)" : "";
+      document.getElementById("resultCountText").textContent =
+        `🃏 Showing ${totalVisible} of ${allItems.length} card games${playerNote}${favNote}`;
+    }
+
+    function setPlayerCount(val) {
+      document.getElementById("playerCountInput").value = val;
+      applyFilters();
+    }
+
+    function syncQuickPills(val) {
+      document.querySelectorAll("#playerPills .pill-btn").forEach(btn => {
+        const label = btn.textContent.replace("+", "").trim();
+        const isMatch = (val === "" && label === "Any") || (val !== "" && label === String(val));
+        btn.classList.toggle("active", isMatch);
+      });
+    }
+
+    function toggleFavoritesOnly() {
+      favoritesOnly = !favoritesOnly;
+      document.getElementById("favToggleBtn").classList.toggle("active", favoritesOnly);
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById("playerCountInput").value = "";
+      document.getElementById("searchInput").value = "";
+      favoritesOnly = false;
+      document.getElementById("favToggleBtn").classList.remove("active");
+      applyFilters();
+    }
+
+    function pickDealersChoice() {
+      const visible = allItems.filter(el => !el.classList.contains("hidden"));
+      if (!visible.length) return;
+
+      allItems.forEach(el => el.classList.remove("spotlight"));
+      let flashes = 0;
+
+      const timer = setInterval(() => {
+        visible.forEach(el => el.classList.remove("spotlight"));
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        pick.classList.add("spotlight");
+        flashes++;
+
+        if (flashes >= 10) {
+          clearInterval(timer);
+          const name = pick.querySelector(".item-title").textContent;
+          document.getElementById("resultCountText").innerHTML =
+            `🎲 <strong>Dealer's Choice:</strong> Shuffle up for <u>${name}</u>!`;
+          pick.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 90);
+    }
+
+    /* Dynamic Share & QR Code for CURRENT Page */
+    function getCurrentPageUrl() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return window.location.href.split("#")[0];
+      }
+      const file = window.location.pathname.split("/").pop() || "cards.html";
+      const base = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || "https://srajitk.github.io/";
+      return base.replace(/\/?$/, "/") + file;
+    }
+
+    const PAGE_URL = getCurrentPageUrl();
+    document.getElementById("qrUrlText").textContent = PAGE_URL;
+    document.getElementById("qrImage").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=1c2230&bgcolor=fffdf5&data=${encodeURIComponent(PAGE_URL)}`;
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    async function copyLink() {
+      try {
+        await navigator.clipboard.writeText(PAGE_URL);
+        showToast("Page link copied!");
+      } catch {
+        showToast(PAGE_URL);
+      }
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: PAGE_URL });
+        } catch {}
+      } else {
+        copyLink();
+      }
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    document.getElementById("qrBtn").addEventListener("click", () => qrModal.classList.add("open"));
+    document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.remove("open"));
+    document.getElementById("copyFromQrBtn").addEventListener("click", copyLink);
+    qrModal.addEventListener("click", e => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") qrModal.classList.remove("open"); });
+
+    // Initial counts & render
+    applyFilters();
+  </script>
+</body>
+</html>

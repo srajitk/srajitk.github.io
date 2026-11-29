@@ -1,0 +1,13 @@
+# Format: Game Name | Category (Web Games / Card Deck / Rules Only) | Min-Max | Props Needed | Link
+Decrypto | Web Games | 3-8 | 1 Shared Phone | ./games/decrypto.html
+A Fake Artist Goes to NYC | Web Games | 5-10 | 1 Phone, Paper & Pens | ./games/fakeartist.html
+Green Team Wins | Web Games | 3-12 | 1 Phone, Paper & Pens | ./games/greenteamwins.html
+Monikers | Web Games | 4-16 | 1 Shared Phone | ./games/monikers.html
+Wits & Wagers | Web Games | 3-20 | 1 Phone & Scrap Paper | ./games/witsandwagers.html
+Just One | Web Games | 3-7 | 1 Phone, Paper & Pens | ./games/justone.html
+That Escalated Quickly | Web Games | 2-8 | 1 Shared Phone | ./games/thatescalatedquickly.html
+Spades | Card Deck | 4-4 | 1 Standard Deck | cards.html
+President (Scum) | Card Deck | 4-8 | 1 Standard Deck | cards.html
+Bluff / Cheat | Card Deck | 3-10 | 1 Standard Deck (2 for 7+) | cards.html
+Coup (Card Deck Edition) | Card Deck | 2-6 | A, K, Q, J, 10 + Coins | cards.html
+Green Glass Door | Rules Only | 2-20 | Nothing (Just Voices) | rules.html

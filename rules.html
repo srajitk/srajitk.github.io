@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Rulebook — Srajit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Patrick+Hand&family=Short+Stack&display=swap" rel="stylesheet" />
+
+  <script src="./resources/theme.js"></script>
+</head>
+<body>
+
+  <!-- Sky Backdrop (Auto Day/Night) -->
+  <div class="sky-scene" aria-hidden="true">
+    <div class="celestial-body"></div>
+    <div class="sky-cloud cloud-1"></div>
+    <div class="sky-cloud cloud-2"></div>
+    <div class="sky-cloud cloud-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a href="index.html" class="site-brand">srajitk.github.io</a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="games.html" class="nav-link">Web Games</a>
+          <a href="cards.html" class="nav-link">Card Deck</a>
+          <a href="rules.html" class="nav-link active">Rules Only</a>
+          <a href="tools.html" class="nav-link">Tools</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-spiff" id="themeToggleBtn" onclick="toggleSpiffMode()">
+          🚀 Spaceman Spiff Mode
+        </button>
+        <button type="button" class="btn btn-icon" id="shareBtn" aria-label="Share this page">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <button type="button" class="btn btn-icon" id="qrBtn" aria-label="Show QR code">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          QR
+        </button>
+      </div>
+    </nav>
+
+    <!-- PAGE MASTHEAD -->
+    <header class="page-masthead">
+      <p class="section-eyebrow">📜 03 · Quick-Setup Rulebook</p>
+      <h1>Rules &amp; Tabletop Hacks</h1>
+      <p>
+        Board games adapted for everyday props, pen-and-paper party classics, and zero-prop road-trip games. Tap any game to read the setup and rules out loud.
+      </p>
+    </header>
+
+    <!-- FILTER & SEARCH CONTROL DECK -->
+    <section class="control-deck" aria-label="Filter Rulebook">
+      <div class="filter-inputs">
+        <div>
+          <label class="field-label" for="playerCountInput">👥 Players</label>
+          <input type="number" id="playerCountInput" min="1" max="25" placeholder="e.g. 6" oninput="applyFilters()" />
+        </div>
+        <div>
+          <label class="field-label" for="searchInput">🔍 Search game, prop, or mechanic</label>
+          <input type="search" id="searchInput" placeholder="e.g. Coup, Bluffing, Dice, No props, Mafia..." oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="deck-row">
+        <div class="deck-group" id="playerPills">
+          <button type="button" class="pill-btn active" onclick="setPlayerCount('')">Any</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(2)">2</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(3)">3</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(4)">4</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(5)">5</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(6)">6</button>
+          <button type="button" class="pill-btn" onclick="setPlayerCount(8)">8+</button>
+        </div>
+
+        <div class="deck-group">
+          <button type="button" class="btn btn-primary" onclick="pickRandomRule()">🎲 Pick Random Game</button>
+        </div>
+      </div>
+
+      <div class="readout-bar">
+        <span id="resultCountText">Showing all games</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         RULEBOOK SECTIONS ORGANIZED BY PROPS
+         To add a game: copy-paste any <details class="rule-card rule-item">
+         =================================================================== -->
+    <main id="rulesContainer">
+
+      
+      <!-- ===============================================================
+           PROP GROUP 1: STANDARD CARD DECK (BOARD GAME ADAPTATIONS)
+           =============================================================== -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">🃏 Standard Card Deck · Board Game Hacks</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="auto-palette">
+
+          <details class="rule-card rule-item" data-min="2" data-max="6">
+            <summary>
+              <div class="rule-summary-main">
+				<div class="item-title-wrap">
+				  <h3 class="item-title">Coup</h3>
+				  <span class="fav-badge">★ House Fav</span>
+				</div>
+                <span class="rule-tagline">Bluff your role, collect coins, and eliminate everyone else's two face-down cards.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–6 Players</span>
+                  <span class="badge">🃏 15 Cards (3× A,K,Q,J,10) + Coins</span>
+                  <span class="badge">⏱️ 15m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>Take <strong>3 copies each of A, K, Q, J, and 10</strong> (15 cards total). Deal 2 face-down cards (lives) and 2 coins to each player. Remaining cards form the center deck.</p>
+              <h4>House Card Reference</h4>
+              <table>
+                <thead>
+                  <tr><th>Card</th><th>Role</th><th>Action</th><th>Blocks</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>-</strong></td><td>Income</td><td>Take 1 coins</td><td>-</td></tr>
+                  <tr><td><strong>-</strong></td><td>Foreign Aid</td><td>Take 2 coins</td><td>Blocked by K</td></tr>
+                  <tr><td><strong>-</strong></td><td>Coup</td><td>Give 7 coins to eliminate</td><td>-</td></tr>
+                  <tr><td><strong>K</strong></td><td>Duke</td><td>Take 3 coins</td><td>Foreign Aid</td></tr>
+                  <tr><td><strong>A</strong></td><td>Assassin</td><td>Pay 3 coins to eliminate a card</td><td>—</td></tr>
+                  <tr><td><strong>Q</strong></td><td>Captain</td><td>Steal 2 coins from a player</td><td>Stealing</td></tr>
+                  <tr><td><strong>J</strong></td><td>Ambassador</td><td>Draw 2 from deck, swap &amp; return 2</td><td>Stealing</td></tr>
+                  <tr><td><strong>10</strong></td><td>Contessa</td><td>—</td><td>Assassination</td></tr>
+                </tbody>
+              </table>
+              <h4>Basic Actions (Anyone Can Do)</h4>
+              <ul>
+                <li><strong>Income:</strong> Take 1 coin (unblockable).</li>
+                <li><strong>Foreign Aid:</strong> Take 2 coins (blocked by K).</li>
+                <li><strong>Coup:</strong> Pay 7 coins to force someone to flip a card (unblockable; mandatory at 10+ coins).</li>
+              </ul>
+              <p><strong>Bluffing:</strong> You can claim <em>any</em> role action or block. Anyone may challenge—if the actor actually has the card, the challenger loses a life (and the actor swaps that card for a fresh one); if caught bluffing, the bluffer loses a life.</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="5" data-max="10">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Avalon / The Resistance</span>
+                <span class="rule-tagline">Hidden-team social deduction where spies sabotage secret missions.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 5–10 Players</span>
+                  <span class="badge">🃏 1 Standard Deck</span>
+                  <span class="badge">⏱️ 30m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup (Card Mapping)</h4>
+              <ul>
+                <li><strong>Team Split:</strong> 5p (3 Good / 2 Evil), 6p (4/2), 7p (4/3), 8p (5/3), 9p (6/3), 10p (6/4).</li>
+                <li><strong>Role Cards:</strong> Deal 1 card per player—<strong>Red = Loyal Good</strong> (Ace of Hearts = <strong>Merlin</strong>, who sees Evil), <strong>Black = Evil Minions</strong> (Ace of Spades = <strong>Assassin</strong>).</li>
+                <li><strong>Night Phase:</strong> Everyone closes eyes. Evil opens eyes to recognize each other. Evil puts thumbs up, closes eyes; Merlin opens eyes to see the thumbs.</li>
+              </ul>
+              <h4>How to Play</h4>
+              <ol>
+                <li>The current Leader nominates a mission team (usually 2–4 players depending on round &amp; group size). Everyone votes thumbs-up/down simultaneously.</li>
+                <li>If approved, each mission member secretly plays 1 Red card (<strong>Success</strong>) or 1 Black card (<strong>Fail</strong>) into a shuffled pile. Good <em>must</em> play Success.</li>
+                <li>Even 1 Fail card fails the mission (except Round 4 with 7+ players, which needs 2 Fails).</li>
+              </ol>
+              <h4>Winning</h4>
+              <p>First team to 3 missions wins. If Good wins 3, the Assassin gets one final guess to identify Merlin and steal the win!</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="3" data-max="6">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Skull</span>
+                <span class="rule-tagline">Pure, tense poker-style bluffing with zero math—just roses and one deadly skull.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 3–6 Players</span>
+                  <span class="badge">🃏 4 Cards per Player</span>
+                  <span class="badge">⏱️ 15–25m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>Give every player <strong>3 Black cards (Roses)</strong> and <strong>1 Red card (Skull)</strong>.</p>
+              <h4>How to Play</h4>
+              <ol>
+                <li>Everyone secretly places 1 card face-down in front of them.</li>
+                <li>Going clockwise, either <strong>place another card</strong> onto your stack OR <strong>start the bidding</strong> by stating how many Roses you can flip without hitting a Skull (e.g., "I can flip 3").</li>
+                <li>Once bidding starts, players must either raise the bid or pass.</li>
+                <li>The highest bidder must flip <strong>all of their own cards first</strong>, then flip top cards from other stacks until they hit their bid.</li>
+              </ol>
+              <h4>Winning &amp; Penalties</h4>
+              <p>Succeed twice to win the game! Hit a Skull and you permanently lose 1 random card from your hand.</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="2" data-max="4">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Love Letter</span>
+                <span class="rule-tagline">Draw 1, play 1—micro-deduction with just 16 cards.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–4 Players</span>
+                  <span class="badge">🃏 16 Cards from 1 Deck</span>
+                  <span class="badge">⏱️ 15m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>16-Card Deck Setup</h4>
+              <p>Build a 16-card deck using ranks <strong>A through 8</strong> (burn 1 card face-down at the start of every round, deal 1 card to each player):</p>
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Qty</th><th>Role &amp; Effect</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>A (1)</strong></td><td>5</td><td><strong>Guard:</strong> Name a player &amp; non-1 rank; if they hold it, they're out.</td></tr>
+                  <tr><td><strong>2</strong></td><td>2</td><td><strong>Priest:</strong> Peek secretly at another player's card.</td></tr>
+                  <tr><td><strong>3</strong></td><td>2</td><td><strong>Baron:</strong> Compare hands secretly; lower rank is out.</td></tr>
+                  <tr><td><strong>4</strong></td><td>2</td><td><strong>Handmaid:</strong> Immune to all effects until your next turn.</td></tr>
+                  <tr><td><strong>5</strong></td><td>2</td><td><strong>Prince:</strong> Pick anyone (even yourself) to discard &amp; draw a new card.</td></tr>
+                  <tr><td><strong>6</strong></td><td>1</td><td><strong>King:</strong> Trade hands with another player.</td></tr>
+                  <tr><td><strong>7</strong></td><td>1</td><td><strong>Countess:</strong> Must be discarded if held with 5 (Prince) or 6 (King).</td></tr>
+                  <tr><td><strong>8</strong></td><td>1</td><td><strong>Princess:</strong> Highest card, but if you ever discard her, you're out!</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Winning a Round:</strong> Last player standing—or highest card when the deck runs out—wins a token (first to 4 tokens wins).</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="2" data-max="6">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Cockroach Poker</span>
+                <span class="rule-tagline">Reverse-bluffing game where nobody wins—you just try not to be the one loser.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–6 Players</span>
+                  <span class="badge">🃏 32 Cards (Ranks 2–9)</span>
+                  <span class="badge">⏱️ 15–20m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>Take ranks <strong>2 through 9</strong> in all 4 suits (32 cards = 8 "critter" types, 4 of each). Deal all cards evenly to everyone.</p>
+              <h4>How to Play</h4>
+              <ol>
+                <li>Slide 1 card face-down to any player and declare a rank (truth or lie), e.g., <em>"This is a 7."</em></li>
+                <li>The receiver has two choices:
+                  <ul>
+                    <li><strong>Call True or False:</strong> Flip it. If they guessed right, the <em>sender</em> keeps it face-up in front of them. If wrong, the <em>receiver</em> keeps it face-up.</li>
+                    <li><strong>Peek &amp; Pass:</strong> Secretly look at the card, pass it face-down to someone who hasn't seen it yet, and declare a rank (same or different). The final player must call it.</li>
+                  </ul>
+                </li>
+              </ol>
+              <h4>Losing</h4>
+              <p>Whoever collects <strong>3 cards of the same rank</strong> face-up (or runs out of cards in hand) loses immediately!</p>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PROP GROUP 2: PAPER & PEN
+           =============================================================== -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">✏️ Paper &amp; Pen · Slips &amp; Sketching</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="auto-palette">
+
+          <details class="rule-card rule-item" data-min="6" data-max="18">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Werewolf / Mafia</span>
+                <span class="rule-tagline">The classic night-and-day village deduction showdown.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 6–18 Players</span>
+                  <span class="badge">✏️ Folded Role Slips</span>
+                  <span class="badge">⏱️ 20–40m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>Pick 1 Moderator. Write roles on folded slips: <strong>2 Werewolves</strong> (3 for 12+ players), <strong>1 Seer</strong>, <strong>1 Doctor</strong>, and the rest <strong>Villagers</strong>.</p>
+              <h4>Night Phase (Eyes Closed)</h4>
+              <ol>
+                <li><strong>Werewolves</strong> wake up silently and point to 1 victim to eliminate.</li>
+                <li><strong>Doctor</strong> wakes up and points to 1 person to save tonight.</li>
+                <li><strong>Seer</strong> wakes up and points to 1 player; Moderator nods (Werewolf) or shakes head (Villager).</li>
+              </ol>
+              <h4>Day Phase</h4>
+              <p>Everyone opens eyes. Moderator announces who died (or if saved). The village debates and votes to eliminate 1 suspect. Village wins if all Werewolves are caught; Werewolves win when they equal the remaining villagers.</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="4" data-max="12">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Eat Poop You Cat (Telestrations)</span>
+                <span class="rule-tagline">Broken telephone meets terrible drawing—guaranteed chaos by the final reveal.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 4–12 Players</span>
+                  <span class="badge">✏️ Paper &amp; Pens</span>
+                  <span class="badge">⏱️ 15–20m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>How to Play</h4>
+              <ol>
+                <li>Everyone gets a sheet of paper and writes a quirky sentence at the very top (e.g., <em>"A penguin robbing a bank"</em>). Pass left.</li>
+                <li>Read the sentence, <strong>draw it</strong> right below, then <strong>fold the top sentence back</strong> so only your drawing is visible. Pass left.</li>
+                <li>Look only at the drawing, write a sentence guessing what it depicts, fold the drawing back, and pass left.</li>
+                <li>Repeat alternating Draw → Write until papers return to their owners, then unfold and read the hilarious evolution aloud!</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="4" data-max="16">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Fishbowl (DIY Celebrity)</span>
+                <span class="rule-tagline">3 escalating rounds using the exact same bowl of homemade clues.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 4–16 Players</span>
+                  <span class="badge">✏️ Paper Slips + Bowl</span>
+                  <span class="badge">⏱️ 30–45m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>Split into 2 teams. Everyone writes <strong>3–4 nouns, people, or phrases</strong> on slips of paper and drops them into a bowl.</p>
+              <h4>3 Rounds (60-second turns, put all slips back after each round)</h4>
+              <ol>
+                <li><strong>Round 1 — Taboo:</strong> Describe the slip using any words except the words on the slip.</li>
+                <li><strong>Round 2 — Charades:</strong> Silent acting only—no talking or sound effects.</li>
+                <li><strong>Round 3 — One Word:</strong> You may say only <strong>one single word</strong> per slip!</li>
+              </ol>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PROP GROUP 3: DICE & TOKENS
+           =============================================================== -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">🎲 Dice &amp; Tokens · Quick Table Games</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="auto-palette">
+
+          <details class="rule-card rule-item" data-min="2" data-max="5">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Mountain Goats</span>
+                <span class="rule-tagline">Roll 4 dice, group sums of 5–10 to climb peaks, and knock rival goats off the top.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–5 Players</span>
+                  <span class="badge">🎲 4 Dice + Drawn Grid + Tokens</span>
+                  <span class="badge">⏱️ 20m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>DIY Setup</h4>
+              <p>Draw 6 vertical columns labeled <strong>5, 6, 7, 8, 9, 10</strong>. Give columns 5 &amp; 6 four spaces up to the peak, columns 7 &amp; 8 three spaces, and columns 9 &amp; 10 two spaces. Every player starts with 1 token ("goat") at the base of each column.</p>
+              <h4>How to Play</h4>
+              <ol>
+                <li>Roll <strong>4 six-sided dice</strong>. (If you roll two or more 1s, you may change extra 1s to any number you want!)</li>
+                <li>Split your 4 dice into any groups that add up to <strong>5, 6, 7, 8, 9, or 10</strong> (e.g., rolling 2, 3, 4, 6 lets you make 5 and 10, or 6 and 9). Move your goats 1 step up each matching mountain.</li>
+                <li><strong>King of the Hill:</strong> If your goat reaches the peak, score points equal to the mountain's number. If another goat was already there, <strong>knock them all the way back to the bottom!</strong></li>
+                <li>If your goat is already at the peak and you make that sum again, score it again.</li>
+              </ol>
+              <h4>Winning</h4>
+              <p>Play until 3 mountains run out of point tokens (or someone hits 40+ points). Bonus 10 points if you score on all 6 mountains!</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="2" data-max="8">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Liar's Dice (Perudo)</span>
+                <span class="rule-tagline">Secret dice cups, escalating bids, and high-stakes bluffs.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–8 Players</span>
+                  <span class="badge">🎲 5 Dice + Cup per Player</span>
+                  <span class="badge">⏱️ 15–25m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>How to Play</h4>
+              <ol>
+                <li>Everyone shakes 5 dice under their cup and peeks secretly at their own roll. (<strong>1s are Wild</strong> and count as any face value!)</li>
+                <li>Player 1 bids a quantity and face value across <strong>all dice on the table</strong> (e.g., <em>"Four 5s"</em>).</li>
+                <li>Going clockwise, either <strong>raise the bid</strong> (higher quantity of any face, OR same quantity of a higher face) or shout <strong>"Liar!"</strong></li>
+                <li>When challenged, everyone lifts their cups. If the bid is met or exceeded, the challenger loses 1 die; if short, the bidder loses 1 die.</li>
+              </ol>
+              <p><strong>Winning:</strong> Last player with at least 1 die left wins!</p>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+	  <!-- ===============================================================
+           PROP GROUP 4: NO PROPS (JUST VOICES)
+           =============================================================== -->
+      <section class="course-section">
+        <div class="course-header">
+          <p class="section-eyebrow">🗣️ No Props Needed · Just Voices</p>
+          <span class="count-badge section-count"></span>
+        </div>
+
+        <div class="auto-palette">
+
+          <!-- COPY THIS BLOCK TO ADD A NEW GAME -->
+          <details class="rule-card rule-item" data-min="3" data-max="12">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Contact</span>
+                <span class="rule-tagline">Co-op word mind-meld where players team up to pry letters out of the Wordmaster.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 3–12 Players</span>
+                  <span class="badge">🗣️ No Props</span>
+                  <span class="badge">⏱️ 15–20m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>Setup</h4>
+              <p>One player is the <strong>Wordmaster</strong> and secretly thinks of a common English word (no proper nouns). They announce only the <strong>first letter</strong> (e.g., "P").</p>
+              <h4>How to Play</h4>
+              <ol>
+                <li>Anyone else thinks of a word starting with the revealed letters and gives a clue without saying the word (e.g., <em>"Is it a black-and-white flightless bird?"</em>).</li>
+                <li>If another guesser knows what word the clue refers to, they shout <strong>"Contact!"</strong></li>
+                <li>Both guessers count down <em>"3… 2… 1…"</em> and say their word aloud. Before the countdown ends, the Wordmaster can block it by guessing the clue word first (<em>"No, it's not Penguin!"</em>).</li>
+                <li>If both guessers say the exact same valid word and the Wordmaster failed to block it, the Wordmaster must reveal the <strong>next letter</strong> of their secret word (e.g., "P-I").</li>
+              </ol>
+              <h4>Winning</h4>
+              <p>Guessers win as soon as they guess the Wordmaster's exact secret word.</p>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="3" data-max="15">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">21 (Rule-Making Counting Game)</span>
+                <span class="rule-tagline">Count to 21 as a group—whoever gets stuck saying 21 invents a chaotic new rule.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 3–15 Players</span>
+                  <span class="badge">🗣️ No Props</span>
+                  <span class="badge">⏱️ 10–20m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>How to Play</h4>
+              <ol>
+                <li>Sit in a circle. On your turn, say <strong>1, 2, or 3 consecutive numbers</strong> continuing from the previous player (e.g., Player 1 says "1, 2", Player 2 says "3", Player 3 says "4, 5, 6").</li>
+                <li>Whoever is forced to say <strong>21</strong> loses the round—and gets to invent a permanent rule for all future rounds.</li>
+              </ol>
+              <h4>Fun Rule Ideas</h4>
+              <ul>
+                <li>Swap two numbers (e.g., say "14" where 7 should be, and "7" where 14 should be).</li>
+                <li>Replace any number with a sound or word (e.g., say "Meow" instead of 5).</li>
+                <li>Saying two numbers reverses the direction of play.</li>
+                <li>Anyone who messes up a rule restarts the count at 1.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="2" data-max="20">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Green Glass Door</span>
+                <span class="rule-tagline">Crack the host's secret word pattern without spoiling it for the rest of the room.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–20 Players</span>
+                  <span class="badge">🗣️ No Props</span>
+                  <span class="badge">⏱️ 10m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>How to Play</h4>
+              <ol>
+                <li>The host secretly picks a pattern rule (classic rule: <strong>words spelled with double letters</strong>—so <em>trees, coffee, moon</em> go through, while <em>tea, cars, sun</em> cannot).</li>
+                <li>Players ask <em>"Can I bring [item] through the Green Glass Door?"</em> and the host answers Yes or No.</li>
+                <li>Once you think you've cracked the rule, <strong>don't announce it</strong>—prove it by naming 3 valid items in a row!</li>
+              </ol>
+              <div class="secret-widget">
+                <span id="ggdRuleOutput"><strong>Host Secret Rule:</strong> Tap button to deal a fresh pattern (keep hidden!)</span>
+                <button type="button" class="btn btn-primary" onclick="rollGgdRule()">🔒 Deal Secret Rule</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="rule-card rule-item" data-min="2" data-max="8">
+            <summary>
+              <div class="rule-summary-main">
+                <span class="rule-title">Ghost</span>
+                <span class="rule-tagline">Build a word one letter at a time—just don't be the person who finishes it.</span>
+                <div class="rule-meta">
+                  <span class="badge">👥 2–8 Players</span>
+                  <span class="badge">🗣️ No Props</span>
+                  <span class="badge">⏱️ 10m</span>
+                </div>
+              </div>
+            </summary>
+            <div class="rule-body">
+              <h4>How to Play</h4>
+              <ol>
+                <li>Player 1 says any letter. Going clockwise, each player adds one letter to the end, keeping a real English word in mind.</li>
+                <li>If your letter completes a valid word of <strong>4 or more letters</strong>, you lose the round and earn a letter of <strong>G-H-O-S-T</strong>.</li>
+                <li>If you think the previous player is bluffing and no real word starts with those letters, <strong>Challenge!</strong> If they can name a real word, the challenger gets a letter; if not, the bluffer does.</li>
+              </ol>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+	  
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <h2>No games match that filter!</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 1rem;">
+          Try clearing the player count or search term.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset Filters</button>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>Explain in 30 seconds · Play anywhere</span>
+      <span>Calvinball house rules apply</span>
+    </footer>
+
+  </div>
+
+  <!-- QR CODE MODAL (Auto-points to current page URL) -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="qrTitle" style="margin: 0;">Scan to Open</h3>
+        <button type="button" class="btn btn-icon" id="closeQrBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR code for this page" />
+      </div>
+      <p class="qr-url" id="qrUrlText"></p>
+      <button type="button" class="btn btn-primary" style="width: 100%;" id="copyFromQrBtn">Copy Link</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const allItems = Array.from(document.querySelectorAll(".rule-item"));
+    const allSections = Array.from(document.querySelectorAll(".course-section"));
+
+    function applyFilters() {
+      const rawCount = document.getElementById("playerCountInput").value.trim();
+      const playerCount = rawCount ? parseInt(rawCount, 10) : null;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      syncQuickPills(rawCount);
+
+      let totalVisible = 0;
+
+      allItems.forEach(item => {
+        item.classList.remove("spotlight");
+        const min = parseInt(item.dataset.min, 10) || 1;
+        const max = parseInt(item.dataset.max, 10) || 99;
+
+        let match = true;
+        if (playerCount !== null) {
+          match = (playerCount >= min && playerCount <= max);
+        }
+        if (match && query && !item.textContent.toLowerCase().includes(query)) {
+          match = false;
+        }
+
+        item.classList.toggle("hidden", !match);
+        if (match) totalVisible++;
+      });
+
+      allSections.forEach(sec => {
+        const visibleInSec = sec.querySelectorAll(".rule-item:not(.hidden)").length;
+        sec.classList.toggle("hidden", visibleInSec === 0);
+        const badge = sec.querySelector(".section-count");
+        if (badge) badge.textContent = `${visibleInSec} ${visibleInSec === 1 ? "game" : "games"}`;
+      });
+
+      document.getElementById("emptyState").classList.toggle("hidden", totalVisible > 0);
+
+      const playerNote = playerCount ? ` for ${playerCount} players` : "";
+      document.getElementById("resultCountText").textContent =
+        `📜 Showing ${totalVisible} of ${allItems.length} games${playerNote}`;
+    }
+
+    function setPlayerCount(val) {
+      document.getElementById("playerCountInput").value = val;
+      applyFilters();
+    }
+
+    function syncQuickPills(val) {
+      document.querySelectorAll("#playerPills .pill-btn").forEach(btn => {
+        const label = btn.textContent.replace("+", "").trim();
+        const isMatch = (val === "" && label === "Any") || (val !== "" && label === String(val));
+        btn.classList.toggle("active", isMatch);
+      });
+    }
+
+    function resetAllFilters() {
+      document.getElementById("playerCountInput").value = "";
+      document.getElementById("searchInput").value = "";
+      applyFilters();
+    }
+
+    function pickRandomRule() {
+      const visible = allItems.filter(el => !el.classList.contains("hidden"));
+      if (!visible.length) return;
+
+      allItems.forEach(el => el.classList.remove("spotlight"));
+      let flashes = 0;
+
+      const timer = setInterval(() => {
+        visible.forEach(el => el.classList.remove("spotlight"));
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        pick.classList.add("spotlight");
+        flashes++;
+
+        if (flashes >= 10) {
+          clearInterval(timer);
+          pick.open = true;
+          const name = pick.querySelector(".rule-title").textContent;
+          document.getElementById("resultCountText").innerHTML =
+            `🎲 <strong>Tonight's Pick:</strong> <u>${name}</u> (expanded below!)`;
+          pick.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 90);
+    }
+
+    /* Green Glass Door Secret Rule Spinner */
+    const GGD_RULES = [
+      "Double Letters (classic): trees, coffee, moon — not tea, sun.",
+      "First & Last Letter Match: river, kayak, window, tomato.",
+      "No Letter 'E': cat, pizza, rhythm, box.",
+      "Starts with the Guesser's Own First Initial: Srajit → socks, Saturn.",
+      "Strictly 3 Syllables: elephant, banana, umbrella, computer.",
+      "Contains a Silent Letter: knight, island, castle, gnome.",
+      "Hidden Animal Inside: CATerpillar, DOGma, ANTler.",
+      "Previous Word Link: must start with the last letter of the previous valid item.",
+      "The 'Um...' Rule: the word doesn't matter—only passes if the player hesitates or says 'um'!",
+      "Things Currently Visible in This Room only."
+    ];
+
+    function rollGgdRule() {
+      const rule = GGD_RULES[Math.floor(Math.random() * GGD_RULES.length)];
+      document.getElementById("ggdRuleOutput").innerHTML = `<strong>Secret Rule:</strong> ${rule}`;
+    }
+
+    /* Dynamic Share & QR Code for CURRENT Page */
+    function getCurrentPageUrl() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return window.location.href.split("#")[0];
+      }
+      const file = window.location.pathname.split("/").pop() || "rules.html";
+      const base = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || "https://srajitk.github.io/";
+      return base.replace(/\/?$/, "/") + file;
+    }
+
+    const PAGE_URL = getCurrentPageUrl();
+    document.getElementById("qrUrlText").textContent = PAGE_URL;
+    document.getElementById("qrImage").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=1c2230&bgcolor=fffdf5&data=${encodeURIComponent(PAGE_URL)}`;
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    async function copyLink() {
+      try {
+        await navigator.clipboard.writeText(PAGE_URL);
+        showToast("Page link copied!");
+      } catch {
+        showToast(PAGE_URL);
+      }
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: PAGE_URL });
+        } catch {}
+      } else {
+        copyLink();
+      }
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    document.getElementById("qrBtn").addEventListener("click", () => qrModal.classList.add("open"));
+    document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.remove("open"));
+    document.getElementById("copyFromQrBtn").addEventListener("click", copyLink);
+    qrModal.addEventListener("click", e => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") qrModal.classList.remove("open"); });
+
+    // Initial counts & render
+    applyFilters();
+  </script>
+</body>
+</html>
