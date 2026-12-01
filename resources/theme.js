@@ -38,7 +38,8 @@ window.SITE_CONFIG = {
   // 1. Load active CSS file (supports ?theme=clean URL preview)
   const override = new URLSearchParams(window.location.search).get("theme");
   const activeTheme = override || window.SITE_CONFIG.theme;
-  const isSubfolder = window.location.pathname.includes("/games/");
+  // const isSubfolder = window.location.pathname.includes("/games/");
+  const isSubfolder = /\/(games|tools)\//.test(window.location.pathname);
   const prefix = isSubfolder ? "../resources/" : "./resources/";
 
   const link = document.createElement("link");
